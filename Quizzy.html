@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Quizzy Interactive Learning</title>
+<style>
+  html {
+    scroll-behavior: smooth;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    background-image: url('design.jpg');
+    background-size: cover;     
+    background-repeat: no-repeat; 
+    background-position: center;  
+    background-attachment: fixed; 
+    background-color: #ede9e3;
+    margin: 0;
+  }
+  .hero-section {
+    background-image: url('banner.jpg');
+    background-size: cover;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+  .container {
+    height: 70px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffffee;
+    padding: 0 40px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;            
+    gap: 10px;                      
+    text-decoration: none;
+    color: #000000;
+    font-weight: bold;
+  }
+  .logo img {
+    height: 58px; 
+    width: auto;                  
+    display: block;                 
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px; 
+  }
+  .divider {
+    color: #cccccc;
+    font-size: 20px;
+  }
+  .item {
+    background: #ffffff;
+    color: rgb(20, 20, 20);
+    padding: 10px 15px;
+    font-size: 18px;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    font-family: Georgia, serif;
+  }
+  .item:hover {
+    color: #f57a27;
+  }
+  .box {
+    background: #f57a27;
+    color: #ffffff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s ease-in-out, background-color 0.2s ease;
+    font-family: Georgia, serif;
+  }
+  .box:hover {
+    background-color: rgb(237, 102, 35);
+    transform: scale(0.95);
+  }
+  .item:focus-visible,
+  .box:focus-visible,
+  .freequiz:focus-visible,
+  .browsequiz:focus-visible,
+  .close-btn:focus-visible,
+  .login-submit:focus-visible,
+  .quiz-btn:focus-visible,
+  .switch-link:focus-visible,
+  input[type="radio"]:focus-visible {
+    outline: 3px solid #171511;
+    outline-offset: 2px;
+  }
+  .heading {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -3px;
+    color: #171511;
+    text-align: center;
+  }
+  h3 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 20px;
+    text-align: center;
+  }
+  .start {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+  }
+  .freequiz {
+    width: 180px;
+    background: #f57a27;
+    color: #ffffff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s ease-in-out, background-color 0.2s ease;
+    font-family: 'Franklin Gothic Medium', sans-serif;
+  }
+  .freequiz:hover {
+    background-color: rgb(237, 102, 35);
+    transform: scale(0.98);
+  }
+  .browsequiz {
+    display: inline-block;
+    text-decoration: none;
+    background: #ffffff;
+    color: #000000;
+    padding: 12px 24px;
+    border-radius: 25px;
+    border: 2px solid black;
+    font-size: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s ease-in-out, background-color 0.2s ease;
+    font-family: 'Franklin Gothic Medium', sans-serif;
+  }
+  .browsequiz:hover {
+    background-color: rgb(0, 0, 0);
+    color: #ffffff;
+  }
+
+  .quiz-section {
+    padding: 80px 40px;
+    background-color: #ffffff;
+    text-align: center;
+    border-top: 2px solid #e0dcd5;
+  }
+  .quiz-section h2 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 48px;
+    color: #171511;
+    margin-bottom: 10px;
+  }
+  .quiz-subtitle {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 45px;
+  }
+  .quiz-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .quiz-card {
+    background-color: #ede9e3;
+    border: 2px solid #171511;
+    border-radius: 20px;
+    width: 320px;
+    padding: 35px 25px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .quiz-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+  }
+  .quiz-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+  }
+  .quiz-card h3 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 28px;
+    color: #171511;
+    margin-bottom: 12px;
+  }
+  .quiz-card p {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .quiz-btn {
+    background-color: #f57a27;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .quiz-btn:hover {
+    background-color: rgb(237, 102, 35);
+  }
+
+  .modal-overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+  .modal-box {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    width: 380px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    position: relative;
+    font-family: Georgia, serif;
+    text-align: center;
+  }
+  .quiz-modal-box {
+    width: 500px;
+    text-align: left;
+  }
+  .quiz-modal-box h2 {
+    text-align: center;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 32px;
+  }
+  .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+  }
+  .close-btn:hover {
+    color: #000;
+  }
+  .modal-box h2 {
+    margin-bottom: 20px;
+    color: #171511;
+  }
+  .modal-box label {
+    display: block;
+    text-align: left;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #171511;
+  }
+  .modal-box input[type="email"],
+  .modal-box input[type="password"],
+  .modal-box input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 16px;
+  }
+  .login-submit {
+    width: 100%;
+    height: 45px;
+    background-color: #f57a27;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-family: Georgia, serif;
+  }
+  .login-submit:hover {
+    background-color: rgb(237, 102, 35);
+  }
+  .switch-text {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #555;
+  }
+  .switch-link {
+    background: none;
+    border: none;
+    color: #f57a27;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: Georgia, serif;
+    font-size: 14px;
+  }
+
+  /* Quiz Question & Radio Styles */
+  .question-block {
+    background-color: #ede9e3;
+    border: 1px solid #d5cfc7;
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+  .question-title {
+    font-weight: bold;
+    font-size: 16px;
+    color: #171511;
+    margin-bottom: 12px;
+  }
+  .radio-option {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin-top: 6px !important;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-size: 15px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .radio-option:hover {
+    background-color: #fff4ec;
+  }
+  .radio-option input[type="radio"] {
+    accent-color: #f57a27;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .option-correct {
+    background-color: #e6f7ed !important;
+    border-color: #1f7a3e !important;
+    color: #145229;
+    font-weight: bold;
+  }
+  .option-wrong {
+    background-color: #fdeaea !important;
+    border-color: #b42318 !important;
+    color: #7a170f;
+  }
+  .answer-feedback {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  .feedback-correct {
+    background-color: #e6f7ed;
+    color: #145229;
+  }
+  .feedback-wrong {
+    background-color: #fdeaea;
+    color: #7a170f;
+  }
+  .quiz-result {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 12px;
+    background-color: #171511;
+    color: #ffffff;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="container">
+      <div class="logo">
+        <img src="C:\Users\AKASH K\Downloads\Quizzy Interactive Learning Logo.png" alt="Quizzy Logo">
+      </div>
+
+      <div class="nav-right">
+        <div class="divider" aria-hidden="true">|</div>
+        <button type="button" class="item" onclick="openLoginModal()">Login</button>
+        <button type="button" class="box" onclick="openRegisterModal()">Get Started &rarr;</button>
+      </div>
+    </div>
+
+    <br><br><br><br><br><br>
+    <h1 class="heading">
+      A Challenge <i>Beyond</i><br>
+      Ordinary Thinking.
+    </h1>
+    <br><br>
+    <h3>
+      Game-based quizzes that get you competing, learning, and<br>
+      actually enjoying assessments. Any subject. Any grade.
+    </h3>
+    <br><br>
+    <div class="start">
+      <button type="button" class="freequiz" onclick="openRegisterModal()">Start for free</button>
+      <a href="#browse-quizzes" class="browsequiz">Browse Quiz</a>
+    </div>
+  </div>
+
+  <section id="browse-quizzes" class="quiz-section" aria-labelledby="browseHeading">
+    <h2 id="browseHeading">Explore Quiz Categories</h2>
+    <p class="quiz-subtitle">Pick a subject below to test your skills and climb the leaderboard.</p>
+
+    <div class="quiz-grid">
+      <div class="quiz-card">
+        <div class="quiz-icon" aria-hidden="true">&#128290;</div>
+        <h3>Maths</h3>
+        <p>Challenge yourself with algebra, geometry, logic puzzles, and quick mental math rounds.</p>
+        <button type="button" class="quiz-btn" onclick="openQuizModal('Maths')">Play Maths Quiz</button>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-icon" aria-hidden="true">&#128300;</div>
+        <h3>Science</h3>
+        <p>Explore physics, chemistry, biology, and space discoveries through interactive questions.</p>
+        <button type="button" class="quiz-btn" onclick="openQuizModal('Science')">Play Science Quiz</button>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-icon" aria-hidden="true">&#127758;</div>
+        <h3>GK</h3>
+        <p>Test your general knowledge across world history, geography, current events, and culture.</p>
+        <button type="button" class="quiz-btn" onclick="openQuizModal('GK')">Play GK Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizHeading" onclick="closeOnOutsideClick(event)">
+    <div class="modal-box quiz-modal-box">
+      <button type="button" class="close-btn" aria-label="Close quiz popup" onclick="closeQuizModal()">&times;</button>
+      <h2 id="quizHeading">Quick Quiz</h2>
+      <form id="quizForm" onsubmit="submitQuiz(event)">
+        <div id="quizQuestionsContainer"></div>
+        <button type="submit" class="login-submit" id="quizSubmitBtn">Submit Answers</button>
+      </form>
+      <div id="quizResult" class="quiz-result" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginHeading" onclick="closeOnOutsideClick(event)">
+    <div class="modal-box">
+      <button type="button" class="close-btn" aria-label="Close login popup" onclick="closeLoginModal()">&times;</button>
+      <h2 id="loginHeading">Welcome Back!</h2>
+      <form>
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="Email Address" required>
+        
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        
+        <button type="submit" class="login-submit">Login</button>
+      </form>
+      <p class="switch-text">
+        Don't have an account? 
+        <button type="button" class="switch-link" onclick="switchToRegister()">Register</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal-overlay" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerHeading" onclick="closeOnOutsideClick(event)">
+    <div class="modal-box">
+      <button type="button" class="close-btn" aria-label="Close registration popup" onclick="closeRegisterModal()">&times;</button>
+      <h2 id="registerHeading">Create Account</h2>
+      <form>
+        <label for="regLogin">Login / Username</label>
+        <input type="text" id="regLogin" placeholder="Choose a Login ID" required>
+
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="Email Address" required>
+
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" placeholder="Create Password" required>
+
+        <button type="submit" class="login-submit">Register</button>
+      </form>
+      <p class="switch-text">
+        Already have an account? 
+        <button type="button" class="switch-link" onclick="switchToLogin()">Login</button>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const quizData = {
+      Maths: [
+        {
+          question: "1. What is the value of 7 x 8 + 4?",
+          options: ["56", "60", "64"],
+          answer: "60"
+        },
+        {
+          question: "2. What is the square root of 144?",
+          options: ["10", "12", "14"],
+          answer: "12"
+        }
+      ],
+      Science: [
+        {
+          question: "1. Which planet is known as the Red Planet?",
+          options: ["Venus", "Mars", "Jupiter"],
+          answer: "Mars"
+        },
+        {
+          question: "2. What gas do plants absorb from the atmosphere?",
+          options: ["Oxygen", "Nitrogen", "Carbon Dioxide"],
+          answer: "Carbon Dioxide"
+        }
+      ],
+      GK: [
+        {
+          question: "1. Which is the largest ocean on Earth?",
+          options: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean"],
+          answer: "Pacific Ocean"
+        },
+        {
+          question: "2. How many continents are there in the world?",
+          options: ["5", "6", "7"],
+          answer: "7"
+        }
+      ]
+    };
+
+    let currentSubject = "";
+
+    function openQuizModal(subject) {
+      currentSubject = subject;
+      const modal = document.getElementById("quizModal");
+      const heading = document.getElementById("quizHeading");
+      const container = document.getElementById("quizQuestionsContainer");
+      const resultBox = document.getElementById("quizResult");
+      const submitBtn = document.getElementById("quizSubmitBtn");
+
+      heading.textContent = subject + " Quiz";
+      resultBox.style.display = "none";
+      resultBox.textContent = "";
+      submitBtn.style.display = "block";
+      container.innerHTML = "";
+
+      const questions = quizData[subject];
+      questions.forEach((item, qIndex) => {
+        const block = document.createElement("div");
+        block.className = "question-block";
+        block.id = "qBlock" + qIndex;
+
+        const title = document.createElement("div");
+        title.className = "question-title";
+        title.textContent = item.question;
+        block.appendChild(title);
+
+        item.options.forEach((opt) => {
+          const label = document.createElement("label");
+          label.className = "radio-option";
+          label.dataset.value = opt;
+
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = "question" + qIndex;
+          radio.value = opt;
+          radio.required = true;
+
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(opt));
+          block.appendChild(label);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "answer-feedback";
+        feedback.id = "qFeedback" + qIndex;
+        feedback.style.display = "none";
+        block.appendChild(feedback);
+
+        container.appendChild(block);
+      });
+
+      modal.style.display = "flex";
+    }
+
+    function submitQuiz(event) {
+      event.preventDefault();
+      const questions = quizData[currentSubject];
+      let score = 0;
+
+      questions.forEach((item, qIndex) => {
+        const selected = document.querySelector(`input[name="question${qIndex}"]:checked`);
+        const block = document.getElementById("qBlock" + qIndex);
+        const feedback = document.getElementById("qFeedback" + qIndex);
+        const optionLabels = block.querySelectorAll(".radio-option");
+        const radios = block.querySelectorAll('input[type="radio"]');
+
+        radios.forEach((radio) => {
+          radio.disabled = true;
+        });
+
+        optionLabels.forEach((label) => {
+          const val = label.dataset.value;
+          if (val === item.answer) {
+            label.classList.add("option-correct");
+          } else if (selected && val === selected.value) {
+            label.classList.add("option-wrong");
+          }
+        });
+
+        feedback.style.display = "block";
+        if (selected && selected.value === item.answer) {
+          score++;
+          feedback.className = "answer-feedback feedback-correct";
+          feedback.textContent = "Correct! Right answer: " + item.answer;
+        } else {
+          feedback.className = "answer-feedback feedback-wrong";
+          feedback.textContent = "Incorrect. Right answer: " + item.answer;
+        }
+      });
+
+      document.getElementById("quizSubmitBtn").style.display = "none";
+
+      const resultBox = document.getElementById("quizResult");
+      resultBox.style.display = "block";
+      resultBox.textContent = `You scored ${score} out of ${questions.length}!`;
+    }
+
+    function closeQuizModal() {
+      document.getElementById("quizModal").style.display = "none";
+    }
+
+    function openLoginModal() {
+      const modal = document.getElementById("loginModal");
+      modal.style.display = "flex";
+      document.getElementById("loginEmail").focus();
+    }
+
+    function closeLoginModal() {
+      document.getElementById("loginModal").style.display = "none";
+    }
+
+    function openRegisterModal() {
+      const modal = document.getElementById("registerModal");
+      modal.style.display = "flex";
+      document.getElementById("regLogin").focus();
+    }
+
+    function closeRegisterModal() {
+      document.getElementById("registerModal").style.display = "none";
+    }
+
+    function switchToRegister() {
+      closeLoginModal();
+      openRegisterModal();
+    }
+
+    function switchToLogin() {
+      closeRegisterModal();
+      openLoginModal();
+    }
+
+    function closeOnOutsideClick(event) {
+      if (event.target.id === "loginModal") {
+        closeLoginModal();
+      } else if (event.target.id === "registerModal") {
+        closeRegisterModal();
+      } else if (event.target.id === "quizModal") {
+        closeQuizModal();
+      }
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        closeLoginModal();
+        closeRegisterModal();
+        closeQuizModal();
+      }
+    });
+  </script>
+</body>
+</html>
+
