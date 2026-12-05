@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--ink:#172033;--muted:#687386;--line:#e6eaf0;--blue:#315ee8;--blue2:#244bd0;--bg:#f5f7fb;--green:#16835d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+
+button,select{font:inherit}
+
+.page{max-width:1120px;
+    margin:auto;
+    padding:34px 24px 60px
+}
+.topbar{display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:42px
+}
+.brand{font:700 23px 'Space Grotesk';
+    letter-spacing:-1px}.brand span{color:var(--blue)
+    }
+.tag{font-size:13px;
+    color:var(--muted)
+}
+.hero{max-width:700px;
+    margin-bottom:26px
+}
+.eyebrow{font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:1.8px;
+    font-weight:700;
+    color:var(--blue)
+}
+h1{font:700 clamp(32px,5vw,47px) 'Space Grotesk';
+    letter-spacing:-1.8px;
+    margin:9px 0
+}
+.hero p{color:var(--muted);
+    line-height:1.7;
+    margin:0
+}
+.panel,.result-card{background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:24px;
+    box-shadow:0 12px 35px #1b2a4b08
+}
+.section-label{font-size:13px;
+    font-weight:700;
+    margin:0 0 12px
+}
+.error-message {
+    color: #d93025;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+.category-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:#f0f2f6;color:#4c5870;padding:11px 17px;border-radius:10px}
+.tab.active{background:var(--blue);color:white}
+.select-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+select{width:100%;padding:13px;border:1px solid #dce2eb;border-radius:10px;background:white;color:var(--ink);outline:none}
+select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315ee81c}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.laptop-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.laptop-image{height:190px;background:#f1f3f7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.laptop-image img{width:100%;height:100%;object-fit:cover}
+.laptop-info{padding:14px 16px}
+.laptop-info h3{font:600 16px 'Space Grotesk';margin:0 0 5px}
+.laptop-info p{font-size:12px;color:var(--muted);margin:0}
+.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:12px 17px;font-weight:700;cursor:pointer;transition:.18s}
+.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue2);transform:translateY(-1px)}
+.secondary{background:#f0f2f6;color:#39445a}.secondary:hover{background:#e7ebf2}
+.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:14px 0 0}
+.result{margin-top:28px}.result-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}
+h2{font:700 22px 'Space Grotesk';margin:0}.result-head p{font-size:13px;color:var(--muted);margin:5px 0 0}
+.verdict{background:#e8f7f0;color:var(--green);font-size:12px;font-weight:700;padding:9px 12px;border-radius:30px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:white}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{padding:15px 17px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+thead th{background:#f8f9fc;color:#4b566b;font-size:12px}
+tbody tr:last-child td{border-bottom:0}.feature{font-weight:700;color:#465166}
+.better{color:var(--green);font-weight:700;background:#f1fbf6}
+.equal{color:var(--muted)}
+.empty{text-align:center;padding:30px 18px;color:var(--muted);border:1px dashed #cfd6e2;border-radius:14px;background:white}
+.footer{text-align:center;color:#929bad;font-size:11px;margin-top:40px}
+@media(max-width:680px){.page{padding:23px 15px 42px}.topbar{margin-bottom:32px}.tag{display:none}.panel,.result-card{padding:17px}.select-grid,.preview-grid{grid-template-columns:1fr}.laptop-image{height:175px}.result-head{align-items:start;flex-direction:column}.actions button{flex:1}}
